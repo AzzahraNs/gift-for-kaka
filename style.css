@@ -1,0 +1,1435 @@
+body {
+  margin: 0;
+  background: radial-gradient(circle at 50% 20%, #24305e, #070a1c 70%) fixed;
+  color: #fff;
+  font:
+    16px Fredoka,
+    sans-serif;
+  text-align: center;
+  min-height: 100vh;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+main {
+  max-width: 380px;
+  margin: auto;
+  padding: 24px 14px;
+}
+button {
+  font:
+    600 15px Fredoka,
+    sans-serif;
+  padding: 12px 22px;
+  margin: 6px;
+  border: 0;
+  border-radius: 30px;
+  background: #7cf5d4;
+  color: #0b1030;
+  cursor: pointer;
+}
+#layar > * {
+  animation: masuk 0.7s both;
+}
+@keyframes masuk {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-6deg);
+  }
+}
+.besar {
+  font-size: 90px;
+  animation: melayang 2.5s ease-in-out infinite !important;
+}
+@keyframes melayang {
+  50% {
+    translate: 0 -18px;
+    rotate: 8deg;
+  }
+}
+.terbang {
+  animation: luncur 1.6s ease-in forwards !important;
+}
+@keyframes luncur {
+  to {
+    translate: 0 -110vh;
+  }
+}
+#tata {
+  position: relative;
+  width: 340px;
+  height: 340px;
+  margin: auto;
+  animation: none !important;
+}
+#tata button {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  margin: -29px;
+  font-size: 30px;
+  background: #ffffff1c;
+  box-shadow: 0 0 16px #7cf5d4;
+}
+#tata button.sudah {
+  box-shadow: 0 0 20px 6px #ffd86b;
+}
+.cincin {
+  position: absolute;
+  border: 1px dashed #ffffff44;
+  border-radius: 50%;
+}
+#matahari {
+  position: absolute;
+  left: 135px;
+  top: 135px;
+  font-size: 54px;
+  line-height: 70px;
+  width: 70px;
+}
+.kertas {
+  background: #fff;
+  color: #1c2350;
+  border-radius: 20px;
+  padding: 18px;
+  text-align: left;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+#arena {
+  position: relative;
+  height: 320px;
+  border: 2px solid #ffffff33;
+  border-radius: 20px;
+  overflow: hidden;
+}
+#arena button {
+  position: absolute;
+  background: none;
+  font-size: 34px;
+  padding: 0;
+  transition: all 0.7s;
+}
+#kue {
+  margin: 20px auto;
+}
+#lilin {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.lilin {
+  width: 10px;
+  height: 44px;
+  margin-top: 34px;
+  position: relative;
+  background: repeating-linear-gradient(45deg, #fff 0 6px, #ff6fae 6px 12px);
+}
+.lilin .api {
+  position: absolute;
+  bottom: 44px;
+  left: -9px;
+  width: 28px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(#fff 15%, #ffd84d 35%, #ff7a1a 65%, transparent 72%);
+  animation: api 0.25s infinite alternate;
+}
+.lilin .api.mati {
+  animation: asap 1.5s forwards;
+  background: #bbb;
+}
+.tingkat {
+  height: 54px;
+  margin: auto;
+  border-radius: 14px;
+  background: linear-gradient(#fff 0 12px, #ff8fc1 12px 60%, #c45a9a);
+  box-shadow: 0 0 22px #ff8fc177;
+}
+.garis {
+  stroke-dasharray: 300;
+  animation: tarik 0.8s;
+}
+@keyframes api {
+  to {
+    scale: 0.85 1.15;
+    rotate: 6deg;
+  }
+}
+@keyframes asap {
+  to {
+    translate: 0 -40px;
+    opacity: 0;
+  }
+}
+@keyframes tarik {
+  from {
+    stroke-dashoffset: 300;
+  }
+}
+#astro {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  font-size: 34px;
+  transition: all 0.8s;
+  pointer-events: none;
+  z-index: 4;
+}
+#matahari {
+  cursor: pointer;
+  animation: denyut 1.5s infinite;
+}
+#tata > button {
+  animation: pijar 2s infinite alternate;
+}
+.jatuh {
+  position: fixed;
+  right: -90px;
+  width: 90px;
+  height: 2px;
+  background: linear-gradient(90deg, #fff, transparent);
+  rotate: -20deg;
+  animation: jatuh 1.2s linear forwards;
+}
+@keyframes jatuh {
+  to {
+    translate: -120vw 45vh;
+  }
+}
+@keyframes pijar {
+  to {
+    box-shadow: 0 0 30px 6px #7cf5d4;
+  }
+}
+#amplop {
+  position: relative;
+  width: 260px;
+  height: 170px;
+  margin: 80px auto 30px;
+  background: #ff8fc1;
+  border-radius: 14px;
+  perspective: 600px;
+  cursor: pointer;
+}
+#tutup {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100px;
+  background: #ff6fae;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.8s;
+  z-index: 2;
+}
+#isiAmplop {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 20px;
+  height: 130px;
+  background: #fff;
+  border-radius: 8px;
+  font-size: 60px;
+  line-height: 130px;
+  transition: all 0.8s 0.6s;
+}
+.buka #tutup {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+.buka #isiAmplop {
+  translate: 0 -100px;
+  scale: 1.1;
+  z-index: 3;
+}
+.lembar {
+  min-height: 200px;
+  animation: geserIn 0.7s both !important;
+}
+@keyframes geserIn {
+  from {
+    translate: 110% 0;
+    rotate: 8deg;
+  }
+}
+#kue {
+  margin: 20px auto;
+  padding: 14px 0;
+  border-radius: 24px;
+  --t: 0;
+  background: rgba(255, 190, 90, calc(var(--t) * 0.25));
+  transition: background 0.5s;
+}
+.gelap .tingkat {
+  filter: brightness(calc(0.35 + var(--t) * 0.65));
+}
+#kue .lilin .api.padam {
+  background: #555;
+  width: 10px;
+  height: 14px;
+  left: 0;
+  animation: none;
+}
+.pesta {
+  animation: pesta 1s infinite;
+}
+.pesta .tingkat {
+  animation: melayang 1s infinite;
+}
+@keyframes pesta {
+  50% {
+    box-shadow: 0 0 50px #ffd84d;
+  }
+}
+.wah {
+  font: 600 26px Fredoka;
+  color: #ffd86b;
+  animation: denyut 0.8s infinite;
+}
+#arena .komet {
+  transition: none;
+  filter: drop-shadow(0 -8px 8px #ff8c42);
+  font-size: 42px;
+}
+#bumi {
+  position: absolute;
+  bottom: -20px;
+  width: 100%;
+  font-size: 80px;
+}
+#arena .kunang {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 50%;
+  background: #ffe45c;
+  box-shadow: 0 0 14px 5px #ffd84d;
+  transition:
+    left 2s,
+    top 2s;
+  animation: keliaran 3s ease-in-out infinite;
+}
+@keyframes keliaran {
+  33% {
+    translate: 14px -16px;
+  }
+  66% {
+    translate: -16px 10px;
+  }
+}
+body {
+  background:
+    radial-gradient(circle at 15% 15%, #6b2d7a88, transparent 45%),
+    radial-gradient(circle at 90% 70%, #1d5c8a88, transparent 45%),
+    #090716 fixed;
+}
+.emas {
+  font:
+    700 46px "Dancing Script",
+    cursive;
+  line-height: 1.15;
+  margin: 8px;
+  background: linear-gradient(100deg, #b8862f, #fff3c4, #d9a441, #fff3c4, #b8862f);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#layar > .emas {
+  animation:
+    masuk 0.8s both,
+    kilau 3s linear infinite;
+}
+.emas.nama {
+  font-size: 72px;
+}
+.hitung {
+  font-size: 110px;
+}
+@keyframes kilau {
+  to {
+    background-position: -250% 0;
+  }
+}
+.kecil {
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: #ffd86b;
+}
+.mahkota {
+  font-size: 64px;
+  filter: drop-shadow(0 0 20px #ffd86b);
+}
+button {
+  background: linear-gradient(120deg, #d9a441, #fff3c4, #d9a441);
+  color: #3a2405;
+  box-shadow: 0 4px 18px #d9a44166;
+}
+#tata > button {
+  background: radial-gradient(circle at 30% 30%, #fff3c4, #d9a441 45%, #3a2460);
+  border: 2px solid #ffd86b;
+}
+.cincin {
+  border: 1px solid #d9a44166;
+  box-shadow: 0 0 12px #d9a44133;
+}
+.kelip {
+  position: absolute;
+  font-size: 9px;
+  color: #ffe9a8;
+  pointer-events: none;
+  animation: kelip 2s infinite;
+}
+@keyframes kelip {
+  50% {
+    opacity: 0.1;
+  }
+}
+#maju {
+  height: 8px;
+  border-radius: 8px;
+  background: #ffffff1f;
+  margin-top: 12px;
+}
+#maju div {
+  height: 100%;
+  border-radius: 8px;
+  background: #ffd86b;
+}
+#daftar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+#daftar .kartu {
+  margin: 5px;
+  padding: 16px 6px;
+  border-radius: 16px;
+  background: #ffffff0f;
+  color: #fff3c4;
+  border: 1px solid #d9a44188;
+}
+#daftar .sudah {
+  background: #d9a44144;
+}
+#amplop {
+  background: #7a1f45;
+  border: 2px solid #d9a441;
+  box-shadow: 0 0 40px #d9a44166;
+}
+#tutup {
+  background: linear-gradient(#a62c5e, #7a1f45);
+}
+#segel {
+  position: absolute;
+  left: 104px;
+  top: 72px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #d9a441;
+  line-height: 52px;
+  font-size: 26px;
+  z-index: 4;
+  transition: 0.5s;
+}
+.buka #segel {
+  scale: 0;
+}
+.surat {
+  background: #fffaf0;
+  color: #3a2405;
+  border: 3px double #d9a441;
+  outline: 8px solid #fffaf0;
+  margin: 14px 8px;
+  padding: 20px;
+  font:
+    700 21px "Dancing Script",
+    cursive;
+  box-shadow: 0 0 50px #d9a44188;
+}
+.surat .ttd {
+  text-align: right;
+}
+@keyframes tinta {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    translate: 0 14px;
+  }
+}
+#malam {
+  height: 320px;
+  border: 1px solid #d9a441;
+  border-radius: 20px;
+  background: linear-gradient(#0000, #d9a44122);
+  cursor: pointer;
+}
+.roket {
+  position: fixed;
+  width: 4px;
+  height: 28px;
+  background: linear-gradient(#fff, #ffb347, transparent);
+  pointer-events: none;
+}
+#piringan {
+  width: 200px;
+  height: 200px;
+  margin: 14px auto;
+  border-radius: 50%;
+  line-height: 200px;
+  font-size: 30px;
+  color: #d9a441;
+  box-shadow: 0 0 40px #d9a44177;
+  background: radial-gradient(#d9a441 0 8%, #fff3c4 9% 22%, transparent 23%),
+    repeating-radial-gradient(#111 0 3px, #2b2b2b 4px 6px);
+}
+#piringan.main {
+  animation: putarp 3s linear infinite;
+}
+@keyframes putarp {
+  to {
+    rotate: 360deg;
+  }
+}
+#gelombang {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  height: 50px;
+}
+#gelombang i {
+  width: 5px;
+  height: 8px;
+  background: #ffd86b;
+  border-radius: 3px;
+}
+#gelombang.main i {
+  animation: naikp 0.5s infinite alternate;
+}
+#gelombang i:nth-child(3n) {
+  animation-delay: -0.3s;
+}
+#gelombang i:nth-child(4n) {
+  animation-delay: -0.15s;
+}
+@keyframes naikp {
+  to {
+    height: 46px;
+  }
+}
+.sinar {
+  position: fixed;
+  inset: -50%;
+  z-index: -1;
+  background: repeating-conic-gradient(#d9a44122 0 8deg, transparent 8deg 20deg);
+  animation: putarp 20s linear infinite !important;
+}
+#astro {
+  font-size: 74px;
+  animation: melayang 2s ease-in-out infinite;
+  position: relative;
+  z-index: 7;
+}
+#kristal {
+  font-size: 30px;
+  letter-spacing: 6px;
+  margin-top: 14px;
+}
+#kristal span {
+  filter: grayscale(1) opacity(0.3);
+}
+#kristal .nyala {
+  filter: drop-shadow(0 0 10px #ffd86b);
+}
+#tata > button small {
+  position: absolute;
+  top: 60px;
+  left: -10px;
+  right: -10px;
+  font-size: 12px;
+  color: #ffe9a8;
+}
+#tata > button#ufo {
+  width: auto;
+  height: auto;
+  margin: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  font-size: 34px;
+  left: 0;
+  top: 0;
+  animation: keliling 9s ease-in-out infinite;
+}
+@keyframes keliling {
+  33% {
+    translate: 280px 60px;
+  }
+  66% {
+    translate: 40px 290px;
+  }
+}
+.bulan,
+.saturnus {
+  position: absolute;
+  font-size: 34px;
+  animation: melayang 3s ease-in-out infinite;
+}
+.bulan {
+  right: 6px;
+  top: 0;
+}
+.saturnus {
+  left: 6px;
+  bottom: 0;
+}
+#buku {
+  position: relative;
+  width: 230px;
+  height: 300px;
+  margin: 20px 0 10px 110px;
+  perspective: 1200px;
+  cursor: pointer;
+}
+.hal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background: #fffaf0;
+  color: #3a2405;
+  border: 4px double #d9a441;
+  border-radius: 4px 16px 16px 4px;
+  font:
+    700 20px "Dancing Script",
+    cursive;
+  transform-origin: left;
+  transition:
+    transform 1.1s,
+    opacity 0.5s 0.7s;
+  box-shadow: 6px 6px 20px #0008;
+  backface-visibility: hidden;
+}
+.hal:first-child {
+  background: linear-gradient(135deg, #7a1f45, #3d0f28);
+  color: #ffe9a8;
+  font-size: 32px;
+}
+.hal.balik {
+  transform: rotateY(-160deg);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 420px) {
+  #buku {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+#jarum {
+  color: #ffd86b;
+  font-size: 34px;
+  position: relative;
+  z-index: 2;
+  margin-bottom: -14px;
+}
+#roda {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin: auto;
+  border-radius: 50%;
+  border: 8px solid #d9a441;
+  box-shadow: 0 0 40px #d9a44199;
+  background: conic-gradient(
+    #7a1f45 0 60deg,
+    #1d5c8a 0 120deg,
+    #6b2d7a 0 180deg,
+    #a8641c 0 240deg,
+    #1f7a5c 0 300deg,
+    #b23a5e 0
+  );
+  transition: rotate 3.5s cubic-bezier(0.15, 0.8, 0.2, 1);
+}
+#roda span {
+  position: absolute;
+  left: 110px;
+  top: 107px;
+  width: 20px;
+  font-size: 24px;
+}
+.laser {
+  position: fixed;
+  height: 4px;
+  background: #7cf5d4;
+  box-shadow: 0 0 12px 3px #7cf5d4;
+  transform-origin: left center;
+  z-index: 8;
+  pointer-events: none;
+}
+#astro {
+  animation: jelajah 6s ease-in-out infinite;
+}
+@keyframes jelajah {
+  25% {
+    translate: 60px -8px;
+    rotate: 25deg;
+  }
+  50% {
+    translate: 0 6px;
+    rotate: -5deg;
+  }
+  75% {
+    translate: -60px -8px;
+    rotate: -25deg;
+  }
+}
+#roket {
+  font-size: 24px;
+}
+#tata #matahari {
+  font-size: 52px;
+}
+.aurora {
+  position: fixed;
+  inset: -20% -40% auto;
+  height: 60vh;
+  filter: blur(60px);
+  opacity: 0.4;
+  z-index: -1;
+  animation: aurora 8s ease-in-out infinite alternate;
+  background: radial-gradient(ellipse at 25% 50%, #19ffb0, transparent 45%),
+    radial-gradient(ellipse at 60% 30%, #3a8bff, transparent 45%),
+    radial-gradient(ellipse at 85% 55%, #b44bff, transparent 45%);
+}
+@keyframes aurora {
+  to {
+    translate: 12% 0;
+    scale: 1 1.35;
+  }
+}
+#kue2 {
+  margin-top: 30px;
+}
+#kue2 > * {
+  display: block;
+  margin: auto;
+  font-style: normal;
+  animation: jatuhkue 0.6s both;
+}
+#kue2 div {
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(#fff3c4 0 14px, #d9a441 14px 20px, #7a1f45 20px);
+  box-shadow: 0 0 25px #d9a44188;
+}
+#kue2 i {
+  font-size: 44px;
+}
+.api2 {
+  font-size: 40px;
+  cursor: pointer;
+  width: 60px;
+}
+@keyframes jatuhkue {
+  from {
+    opacity: 0;
+    translate: 0 -200px;
+  }
+}
+#lapangan {
+  position: relative;
+  height: 360px;
+  border: 1px solid #d9a441;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+}
+#ring {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 84px;
+  height: 10px;
+  border: 4px solid #ff7a1a;
+  border-radius: 50%;
+  z-index: 2;
+}
+#jaring {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 72px;
+  height: 52px;
+  transform-origin: top;
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+  background: repeating-linear-gradient(60deg, #fff 0 2px, transparent 2px 11px),
+    repeating-linear-gradient(-60deg, #fff 0 2px, transparent 2px 11px);
+}
+#bola {
+  position: absolute;
+  bottom: 6px;
+  left: calc(50% - 26px);
+  width: 52px;
+  font-size: 46px;
+  line-height: 52px;
+}
+.zig {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+}
+.zig:last-child {
+  flex-direction: row-reverse;
+}
+.zig img {
+  width: 45%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border: 5px solid #fffaf0;
+  rotate: -4deg;
+  box-shadow: 0 0 20px #d9a44188;
+}
+.zig:last-child img {
+  rotate: 4deg;
+}
+.catatan {
+  flex: 1;
+  min-height: 110px;
+  padding: 12px;
+  margin: 0;
+  font:
+    700 19px "Dancing Script",
+    cursive;
+  color: #3a2405;
+  background: repeating-linear-gradient(#fffaf0 0 25px, #d9c9a3 25px 26px);
+  rotate: 2deg;
+}
+#arena .kunang {
+  transition:
+    left 2.6s ease-in-out,
+    top 2.6s ease-in-out;
+  animation: keliaran 3s ease-in-out infinite;
+}
+#hore {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #09071688;
+  font-size: 44px;
+  animation: masuk 0.6s 0.8s both;
+  font-family: "Harrington", "Dancing Script", cursive;
+}
+#hore h1,
+#hore p {
+  font-family: "Harrington", "Dancing Script", cursive;
+}
+#hore p {
+  font-size: 20px;
+}
+.pesan {
+  font:
+    700 32px "Dancing Script",
+    cursive;
+  color: #fff3c4;
+  text-shadow: 0 0 18px #d9a441;
+  margin: 24px 10px;
+}
+#kartu {
+  margin: auto;
+  width: 250px;
+  padding: 16px;
+  border: 4px solid #ffd86b;
+  border-radius: 24px;
+  background: linear-gradient(150deg, #7a1f45, #241a55);
+  box-shadow: 0 0 50px #ffd86b;
+  animation: flip 1.8s both;
+}
+@keyframes flip {
+  from {
+    transform: rotateY(900deg) scale(0.1);
+  }
+}
+.tirai {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  background: repeating-linear-gradient(90deg, #7a1f45 0 20px, #4d0f2a 40px);
+  animation: buka 1.8s 0.4s both;
+}
+.tirai.kanan {
+  left: 50%;
+  animation-name: bukaKanan;
+}
+@keyframes buka {
+  to {
+    translate: -100% 0;
+  }
+}
+@keyframes bukaKanan {
+  to {
+    translate: 100% 0;
+  }
+}
+.tengah {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 85vh;
+}
+.zig.kiri {
+  flex-direction: row;
+  margin-right: 24px;
+}
+.zig.kanan {
+  flex-direction: row-reverse;
+  margin-left: 24px;
+}
+.zig.kanan img {
+  rotate: 5deg;
+}
+.zig.kanan .catatan {
+  rotate: -2deg;
+}
+#kue2 .deret {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  height: 74px;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  line-height: normal;
+}
+.lilin2 {
+  width: 9px;
+  height: 40px;
+  margin-top: 34px;
+  position: relative;
+  background: repeating-linear-gradient(45deg, #fff 0 5px, #ff6fae 5px 10px);
+}
+.lilin2 b {
+  position: absolute;
+  bottom: 38px;
+  left: -11px;
+  font-size: 26px;
+  cursor: pointer;
+  padding: 0 2px;
+}
+#kue2 > div:not(.deret) {
+  line-height: 56px;
+  white-space: nowrap;
+}
+.kunang2 {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  z-index: 3;
+  cursor: pointer;
+  touch-action: none;
+}
+.kunang2::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 13px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffe45c;
+  box-shadow: 0 0 14px 6px #ffd84d;
+  transition: 0.3s;
+}
+.kunang2.mati {
+  pointer-events: none;
+}
+.kunang2.mati::after {
+  scale: 0;
+  opacity: 0;
+}
+.kunang2.kumpul {
+  transition: translate 1.4s ease-in-out;
+  pointer-events: none;
+}
+#pos {
+  position: relative;
+  width: 270px;
+  height: 175px;
+  margin: 45vh auto 20px;
+  cursor: pointer;
+  perspective: 700px;
+}
+#belakang,
+#depan,
+#lidah {
+  position: absolute;
+  inset: 0;
+}
+#belakang {
+  background: #7fa8e0;
+  box-shadow: 4px 6px 14px #14346b55;
+}
+#kertasKecil {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 15px;
+  height: 150px;
+  line-height: 150px;
+  background: #f7fbff;
+  color: #122648;
+  font:
+    700 26px "Dancing Script",
+    cursive;
+  z-index: 1;
+  transition:
+    translate 1.3s 0.6s,
+    scale 1.3s,
+    rotate 1.3s;
+}
+#depan {
+  z-index: 2;
+  background: #a9c8f0;
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+#lidah {
+  z-index: 3;
+  height: 105px;
+  background: #93b8ea;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition:
+    transform 0.6s,
+    z-index 0s 0.3s;
+}
+#hati {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: 62px;
+  line-height: 1;
+  text-align: center;
+  font-size: 52px;
+  color: #14346b;
+  z-index: 4;
+  animation: denyut 1s infinite;
+}
+.buka #lidah {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+.buka #hati {
+  display: none;
+}
+.buka #kertasKecil {
+  translate: 0 -150px;
+}
+.maju #kertasKecil {
+  z-index: 5;
+  translate: 0 -40px;
+  scale: 1.3 2;
+  rotate: -4deg;
+  transition:
+    translate 1.2s,
+    scale 1.2s,
+    rotate 1.2s;
+}
+#album {
+  position: relative;
+  margin-top: 14px;
+  padding: 18px 12px 30px;
+  background: #0f2d63;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px #14346b66;
+  animation: masuk 1s both;
+  border: 2px solid #a9c8f0;
+  box-shadow: 0 0 35px #6d9be099;
+  touch-action: pan-y;
+  cursor: pointer;
+  user-select: none;
+}
+.lembaran {
+  background: radial-gradient(#dbe9fc 1px, #f4f9ff 1px) 0 0/14px 14px;
+  color: #122648;
+  text-align: center;
+  padding: 18px;
+  border: 1px solid #b9d0ee;
+  white-space: pre-wrap;
+  line-height: 1.7;
+  min-height: 440px;
+  box-sizing: border-box;
+  border-top: 12px solid #1f4fa8;
+  font-family: Georgia, serif;
+  position: relative;
+  animation: geserIn 0.7s both;
+}
+.lembaran h2 {
+  font:
+    italic 700 30px Georgia,
+    serif;
+  color: #1f4fa8;
+  margin: 0 0 6px;
+  text-shadow: none;
+}
+.ttd2 {
+  text-align: right;
+  font:
+    700 28px "Dancing Script",
+    cursive;
+  color: #1f4fa8;
+}
+.polaroid2 {
+  width: 170px;
+  margin: 0 auto 14px;
+  background: #fffaf4;
+  padding: 8px 8px 4px;
+  rotate: -5deg;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 6px 14px #0006;
+  color: #1f4fa8;
+  font:
+    700 18px "Dancing Script",
+    cursive;
+}
+.polaroid2 img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: #d6e6fa;
+}
+.polaroid2::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 55px;
+  width: 60px;
+  height: 20px;
+  background: #d9b87acc;
+  rotate: 4deg;
+}
+.piring {
+  position: absolute;
+  right: -6px;
+  top: 150px;
+  width: 74px;
+  height: 74px;
+  line-height: 74px;
+  border-radius: 50%;
+  color: #fff;
+  background: radial-gradient(#1f4fa8 0 25%, #111 27%);
+  animation: putarp 4s linear infinite;
+  z-index: 3;
+}
+.bunga {
+  position: absolute;
+  left: 4px;
+  bottom: 0;
+  font-size: 46px;
+  color: #1f4fa8;
+}
+.papan {
+  background: #0f2d63;
+  color: #fff;
+  font:
+    700 20px Fredoka,
+    sans-serif;
+  text-align: center;
+  padding: 18px 8px;
+  border-radius: 14px;
+}
+.papan b {
+  font-size: 40px;
+  color: #ffd86b;
+}
+.lembaran ol {
+  text-align: left;
+  line-height: 2;
+}
+#ketik {
+  text-align: left;
+}
+.lengkung {
+  width: 62%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 120px 120px 10px 10px;
+  border: 5px solid #fff;
+  box-shadow: 0 6px 16px #0f2d6355;
+  background: #d6e6fa;
+}
+.pola {
+  width: 58%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 8px solid #fff;
+  border-bottom-width: 30px;
+  rotate: -4deg;
+  box-shadow: 0 6px 16px #0f2d6355;
+  background: #d6e6fa;
+}
+.miring {
+  font:
+    700 24px "Dancing Script",
+    cursive;
+  color: #1f4fa8;
+}
+.kutip {
+  font:
+    italic 19px Georgia,
+    serif;
+  color: #14346b;
+}
+#balon button {
+  padding: 8px;
+  margin: 2px;
+  font-size: 30px;
+  background: none;
+  box-shadow: none;
+}
+.lembaran.mundur {
+  animation-name: geserMundur;
+}
+@keyframes geserMundur {
+  from {
+    translate: -110% 0;
+    rotate: -8deg;
+  }
+}
+.stiker {
+  position: absolute;
+  z-index: 4;
+  font-style: normal;
+  font-size: 34px;
+  pointer-events: none;
+  filter: drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 3px 3px #0006);
+  animation: melayang 3s ease-in-out infinite;
+}
+.s0 {
+  left: -6px;
+  top: -10px;
+}
+.s1 {
+  right: -6px;
+  top: -8px;
+  animation-delay: -0.5s;
+}
+.s2 {
+  left: -8px;
+  top: 48%;
+  animation-delay: -1s;
+}
+.s3 {
+  right: -8px;
+  top: 55%;
+  animation-delay: -1.5s;
+}
+.s4 {
+  left: 14px;
+  bottom: -10px;
+  animation-delay: -2s;
+}
+.s5 {
+  right: 14px;
+  bottom: -10px;
+  animation-delay: -2.5s;
+}
+.logo {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  width: 52px;
+  rotate: 8deg;
+  z-index: 3;
+}
+.pita {
+  background: repeating-linear-gradient(90deg, #1f4fa8 0 18px, #14346b 18px 36px);
+  color: #fff;
+  font:
+    700 16px Fredoka,
+    sans-serif;
+  padding: 10px;
+  margin: 14px -18px 0;
+  rotate: -2deg;
+}
+.jersey {
+  width: 110px;
+  height: 112px;
+  margin: 10px auto 0;
+  padding-top: 14px;
+  box-sizing: border-box;
+  background: #1f4fa8;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  clip-path: polygon(
+    25% 0,
+    40% 8%,
+    60% 8%,
+    75% 0,
+    100% 20%,
+    86% 38%,
+    80% 33%,
+    80% 100%,
+    20% 100%,
+    20% 33%,
+    14% 38%,
+    0 20%
+  );
+  font-family: Fredoka, sans-serif;
+}
+.jersey small {
+  display: block;
+  font-size: 11px;
+}
+.jersey b {
+  font-size: 32px;
+  line-height: 1;
+}
+.titik span {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin: 10px 4px 0;
+  border-radius: 9px;
+  background: #ffffff44;
+}
+.titik .aktif {
+  width: 24px;
+  background: #a9c8f0;
+}
+.petunjuk {
+  font-size: 12px;
+  opacity: 0.7;
+}
+.benda18 {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 50px;
+  height: 50px;
+  line-height: 50px;
+  font-size: 34px;
+  z-index: 3;
+  cursor: pointer;
+  touch-action: none;
+  filter: drop-shadow(0 0 10px #7cf5d4);
+}
+.benda18.j2 {
+  animation: kelip 1s infinite;
+}
+.benda18.mati {
+  opacity: 0;
+  pointer-events: none;
+  animation: none;
+}
+.benda18.kumpul {
+  font-size: 24px;
+  opacity: 1;
+  animation: none;
+  pointer-events: none;
+  transition: translate 1.4s ease-in-out;
+  filter: drop-shadow(0 0 12px #ffd86b);
+}
+#garisLove {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+#garisLove polygon {
+  fill: #ff8fc122;
+  stroke: #ffd86b;
+  stroke-width: 2;
+  stroke-dasharray: 2000;
+  animation: gambarGaris 2.5s both;
+}
+@keyframes gambarGaris {
+  from {
+    stroke-dashoffset: 2000;
+  }
+}
+
+/* kotak lagu YouTube */
+#kotakLagu {
+  position: static;
+  width: 200px;
+  margin: 40px auto 16px;
+  z-index: 30;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#kartu .stat-kartu {
+  margin-top: 10px;
+}
+
+#kartu p {
+  margin: 8px 0;
+  line-height: 1.45;
+  font-size: 15px;
+}
+
+/* sembunyikan kotak lagu saat di bagian rasi agar tidak menghalangi */
+body.di-rasi #kotakLagu {
+  display: none;
+}
+
+/* kertas catatan besar tanpa foto untuk bagian suara (font Footlight MT) */
+.catatan-besar {
+  min-height: 220px;
+  padding: 20px;
+  margin: 18px 0;
+  font:
+    600 21px "Footlight MT Light",
+    "Footlight MT",
+    Georgia,
+    serif;
+  color: #3a2405;
+  text-align: left;
+  line-height: 1.6;
+  border-radius: 14px;
+  background: repeating-linear-gradient(#fffaf0 0 33px, #d9c9a3 33px 34px);
+  box-shadow: 0 8px 24px #0006;
+  white-space: pre-wrap;
+}
+
+/* teks lanjut setelah beres misi pakai font Harrington */
+.lanjut-misi {
+  font-family: "Harrington", "Dancing Script", cursive !important;
+  font-size: 22px !important;
+  opacity: 0.9 !important;
+}
+
+/* kalimat penutup yang berganti saat ketuk layar pakai font Harrington */
+.teks-harrington {
+  font-family: "Harrington", "Harrington", cursive !important;
+}
